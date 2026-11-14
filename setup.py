@@ -28,6 +28,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'pose_sequencer = piper_teleop.pose_sequencer:main',
         ],
     },
 )
