@@ -30,6 +30,8 @@ setup(
         'console_scripts': [
             'pose_sequencer = piper_teleop.pose_sequencer:main',
             'ik_follower = piper_teleop.ik_follower:main',
+            'hand_tracker = piper_teleop.hand_tracker:main',
+            'teleop_controller = piper_teleop.teleop_controller:main',
         ],
     },
 )
