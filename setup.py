@@ -29,6 +29,7 @@ setup(
     entry_points={
         'console_scripts': [
             'pose_sequencer = piper_teleop.pose_sequencer:main',
+            'ik_follower = piper_teleop.ik_follower:main',
         ],
     },
 )
