@@ -1,4 +1,5 @@
 import math
+import numpy as np
 import rclpy
 from rclpy.node import Node
 from rclpy.time import Time
@@ -8,6 +9,7 @@ from std_msgs.msg import Float64, Bool
 from moveit_msgs.srv import GetPositionIK
 from builtin_interfaces.msg import Duration
 from tf2_ros import Buffer, TransformListener
+from scipy.spatial.transform import Rotation
 
 ARM_JOINTS = ['joint1', 'joint2', 'joint3', 'joint4', 'joint5', 'joint6']
 GRIPPER_JOINTS = ['joint7', 'joint8']
@@ -19,26 +21,28 @@ JOINT_LIMITS = [
 GRIPPER_LIMITS = (0.0, 0.035)
 
 # ===== Poses (joint space) =====
-READY_POSE = [0.0, 1.0, -1.2, 0.0, 0.9, 0.0]    # start of control: raised, leaning forward
-HOME_POSE = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]      # folded rest
-PARK_POSE = [0.0, 0.6, -0.9, 0.0, 0.7, 0.0]     # above the table, for holding an object
+READY_POSE = [0.0, 1.0, -1.2, 0.0, 0.9, 0.0]
+HOME_POSE = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PARK_POSE = [0.0, 0.6, -0.9, 0.0, 0.7, 0.0]
 
 # ===== Joint motion =====
-MAX_JOINT_SPEED = 0.5       # rad/s during control
-HOMING_SPEED = 0.3          # rad/s for automatic moves (nobody is controlling)
-MAX_GRIPPER_SPEED = 0.03    # m/s
-MAX_IK_JUMP = 0.5           # rad
-MIN_WRIST_BEND = 0.25       # rad, keep |joint5| above this
+MAX_JOINT_SPEED = 0.5
+HOMING_SPEED = 0.3
+MAX_GRIPPER_SPEED = 0.03
+MAX_IK_JUMP = 0.5
+MIN_WRIST_BEND = 0.25
 RATE_HZ = 50
 IK_RATE_HZ = 10
 
 # ===== Cartesian control =====
-MAX_CART_SPEED = 0.15            # m/s
-WORKSPACE_HALF = (0.15, 0.20, 0.15)   # m: half-size of the box around the ready position (x, y, z)
-SOFT_MARGIN = 0.05               # m: slow down within this distance of a wall
-VELOCITY_TIMEOUT = 0.3           # s
-NO_HANDS_TIMEOUT = 8.0           # s
-GRIPPER_OPEN_THRESHOLD = 0.02    # m: above this counts as open (go home), below as closed (park)
+MAX_CART_SPEED = 0.15                  # m/s
+MAX_ROT_SPEED = 0.8                    # rad/s, for each rotation command
+WORKSPACE_HALF = (0.15, 0.20, 0.30)
+Z_FLOOR = 0.18                         # m: lowest link6 height (13.6 cm gripper + margin)
+SOFT_MARGIN = 0.05
+COMMAND_TIMEOUT = 0.3                  # s: stale velocity/rotation commands count as zero
+NO_HANDS_TIMEOUT = 8.0
+GRIPPER_OPEN_THRESHOLD = 0.02
 
 
 def clamp(value, low, high):
@@ -53,7 +57,6 @@ def step_towards(current, target, max_step):
 
 
 def soft_limit(position, velocity, low, high):
-    """Scale a velocity down as the position approaches the wall it is moving towards."""
     if velocity > 0:
         room = high - position
     elif velocity < 0:
@@ -69,6 +72,7 @@ class TeleopController(Node):
         super().__init__('teleop_controller')
         self.joint_pub = self.create_publisher(JointState, '/joint_states', 10)
         self.create_subscription(Vector3, '/teleop/velocity', self.on_velocity, 10)
+        self.create_subscription(Vector3, '/teleop/rotation', self.on_rotation, 10)
         self.create_subscription(Float64, '/teleop/gripper', self.on_gripper, 10)
         self.create_subscription(Bool, '/teleop/hands_present', self.on_hands, 10)
 
@@ -79,24 +83,28 @@ class TeleopController(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
-        # Joint state
+        # Joints
         self.arm = [0.0] * 6
         self.target_arm = list(READY_POSE)
         self.joint_speed = HOMING_SPEED
         self.gripper = 0.0
         self.gripper_target = 0.0
 
-        # Cartesian control
-        self.center = None            # ready position: center of the workspace box
-        self.target_pos = None        # where link6 should go
-        self.last_good_pos = None     # last target the IK could reach
+        # Cartesian target: position and orientation of link6
+        self.center = None
+        self.target_pos = None
+        self.target_q = None
+        self.last_good_pos = None
+        self.last_good_q = None
         self.requested_pos = None
-        self.orientation = None
+        self.requested_q = None
         self.ik_pending = False
 
         # Inputs
         self.velocity = (0.0, 0.0, 0.0)
         self.last_vel_time = None
+        self.rotation = (0.0, 0.0, 0.0)     # pitch, yaw, roll rates
+        self.last_rot_time = None
         self.last_hands_time = None
 
         self.state = 'GO_READY'
@@ -118,6 +126,10 @@ class TeleopController(Node):
         self.velocity = (msg.x, msg.y, msg.z)
         self.last_vel_time = self.now()
 
+    def on_rotation(self, msg):
+        self.rotation = (msg.x, msg.y, msg.z)
+        self.last_rot_time = self.now()
+
     def on_gripper(self, msg):
         if self.state == 'CONTROL':
             self.gripper_target = clamp(msg.data, *GRIPPER_LIMITS)
@@ -126,7 +138,10 @@ class TeleopController(Node):
         if msg.data:
             self.last_hands_time = self.now()
 
-    # ---------- 50 Hz: states, Cartesian target, smooth joint motion ----------
+    def fresh(self, stamp, now):
+        return stamp is not None and now - stamp <= COMMAND_TIMEOUT
+
+    # ---------- 50 Hz ----------
     def motion_update(self):
         dt = 1.0 / RATE_HZ
         now = self.now()
@@ -147,7 +162,8 @@ class TeleopController(Node):
                 self.set_state('GO_READY')
 
         elif self.state == 'CONTROL':
-            self.update_target(dt, now)
+            self.update_position(dt, now)
+            self.update_orientation(dt, now)
             if self.last_hands_time is None or now - self.last_hands_time > NO_HANDS_TIMEOUT:
                 if self.gripper > GRIPPER_OPEN_THRESHOLD:
                     self.target_arm = list(HOME_POSE)
@@ -157,32 +173,50 @@ class TeleopController(Node):
                     self.set_state('GO_PARK')
                 self.joint_speed = HOMING_SPEED
 
-        # Smooth, limited joint motion
         targets = [clamp(t, lo, hi) for t, (lo, hi) in zip(self.target_arm, JOINT_LIMITS)]
         self.arm = [step_towards(c, t, self.joint_speed * dt) for c, t in zip(self.arm, targets)]
         self.gripper = step_towards(self.gripper, self.gripper_target, MAX_GRIPPER_SPEED * dt)
         self.publish()
 
-    def update_target(self, dt, now):
-        # Velocity from the hand tracker, or zero if it's stale
-        if self.last_vel_time is None or now - self.last_vel_time > VELOCITY_TIMEOUT:
-            vel = [0.0, 0.0, 0.0]
-        else:
-            vel = list(self.velocity)
-
-        # Limit the overall speed
+    def update_position(self, dt, now):
+        vel = list(self.velocity) if self.fresh(self.last_vel_time, now) else [0.0, 0.0, 0.0]
         speed = math.sqrt(sum(v * v for v in vel))
         if speed > MAX_CART_SPEED:
             vel = [v * MAX_CART_SPEED / speed for v in vel]
 
-        # Soft workspace box, then move the target
         new_pos = []
         for i in range(3):
             low = self.center[i] - WORKSPACE_HALF[i]
             high = self.center[i] + WORKSPACE_HALF[i]
+            if i == 2:
+                low = max(low, Z_FLOOR)
             v = soft_limit(self.target_pos[i], vel[i], low, high)
             new_pos.append(clamp(self.target_pos[i] + v * dt, low, high))
         self.target_pos = new_pos
+
+    def update_orientation(self, dt, now):
+        if not self.fresh(self.last_rot_time, now):
+            return
+        pitch, yaw, roll = (clamp(r, -MAX_ROT_SPEED, MAX_ROT_SPEED) for r in self.rotation)
+        q = self.target_q
+
+        # Left/right: around the room's vertical axis
+        if yaw != 0.0:
+            q = Rotation.from_rotvec([0.0, 0.0, yaw * dt]) * q
+
+        # Up/down: around the horizontal axis across the gripper's pointing direction
+        if pitch != 0.0:
+            pointing = q.apply([0.0, 0.0, 1.0])
+            axis = np.cross(pointing, [0.0, 0.0, 1.0])
+            norm = np.linalg.norm(axis)
+            axis = q.apply([1.0, 0.0, 0.0]) if norm < 1e-3 else axis / norm   # pointing straight up/down
+            q = Rotation.from_rotvec(axis * pitch * dt) * q
+
+        # Roll: around the gripper's own axis
+        if roll != 0.0:
+            q = q * Rotation.from_rotvec([0.0, 0.0, roll * dt])
+
+        self.target_q = q
 
     def publish(self):
         msg = JointState()
@@ -196,13 +230,13 @@ class TeleopController(Node):
         if self.state == 'SETTLE' and self.now() >= self.settle_until:
             if self.read_start_pose():
                 self.joint_speed = MAX_JOINT_SPEED
-                self.last_hands_time = self.now()      # grace period before homing
+                self.last_hands_time = self.now()
                 self.set_state('CONTROL')
             return
 
         if self.state != 'CONTROL' or self.ik_pending:
             return
-        self.request_ik(self.target_pos)
+        self.request_ik(self.target_pos, self.target_q)
 
     def read_start_pose(self):
         try:
@@ -211,14 +245,16 @@ class TeleopController(Node):
             self.get_logger().warn(f'Waiting for TF base_link -> link6: {e}')
             return False
         p = t.transform.translation
+        r = t.transform.rotation
         self.center = (p.x, p.y, p.z)
         self.target_pos = list(self.center)
         self.last_good_pos = list(self.center)
-        self.orientation = t.transform.rotation
+        self.target_q = Rotation.from_quat([r.x, r.y, r.z, r.w])
+        self.last_good_q = self.target_q
         self.get_logger().info(f'Ready position: x={p.x:.3f} y={p.y:.3f} z={p.z:.3f}')
         return True
 
-    def request_ik(self, position):
+    def request_ik(self, position, orientation):
         req = GetPositionIK.Request()
         req.ik_request.group_name = 'arm'
         req.ik_request.ik_link_name = 'link6'
@@ -233,10 +269,13 @@ class TeleopController(Node):
         pose = PoseStamped()
         pose.header.frame_id = 'base_link'
         pose.pose.position.x, pose.pose.position.y, pose.pose.position.z = position
-        pose.pose.orientation = self.orientation
+        qx, qy, qz, qw = orientation.as_quat()
+        pose.pose.orientation.x, pose.pose.orientation.y = qx, qy
+        pose.pose.orientation.z, pose.pose.orientation.w = qz, qw
         req.ik_request.pose_stamped = pose
 
         self.requested_pos = list(position)
+        self.requested_q = orientation
         self.ik_pending = True
         future = self.ik_client.call_async(req)
         future.add_done_callback(self.ik_done)
@@ -244,7 +283,7 @@ class TeleopController(Node):
     def ik_done(self, future):
         self.ik_pending = False
         if self.state != 'CONTROL':
-            return            # a late answer after leaving control: ignore it
+            return
 
         result = future.result()
         if result is None or result.error_code.val != 1:
@@ -264,10 +303,12 @@ class TeleopController(Node):
 
         self.target_arm = new_target
         self.last_good_pos = self.requested_pos
+        self.last_good_q = self.requested_q
 
     def reject(self, reason):
-        # Pull the target back to the last reachable position, so it can't run away
+        # Pull position and orientation back to the last reachable pose
         self.target_pos = list(self.last_good_pos)
+        self.target_q = self.last_good_q
         self.get_logger().warn(f'{reason}: holding', throttle_duration_sec=1.0)
 
 
