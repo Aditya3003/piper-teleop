@@ -29,14 +29,14 @@ def generate_launch_description():
     # 3. Your controller (it waits for /compute_ik on its own)
     controller = Node(
         package='piper_teleop',
-        executable='teleop_controller',
+        executable='teleop_controller_v2',
         output='screen',
     )
 
     # 4. Your hand tracker
     tracker = Node(
         package='piper_teleop',
-        executable='hand_tracker',
+        executable='hand_tracker_v2',
         output='screen',
         condition=IfCondition(LaunchConfiguration('camera')),
     )

@@ -33,6 +33,8 @@ setup(
             'hand_tracker = piper_teleop.hand_tracker:main',
             'teleop_controller = piper_teleop.teleop_controller:main',
             'go_zero = piper_teleop.go_zero:main',
+            'hand_tracker_v2 = piper_teleop.hand_tracker_v2:main',
+            'teleop_controller_v2 = piper_teleop.teleop_controller_v2:main',
         ],
     },
 )
