@@ -31,7 +31,8 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(os.path.join(driver_share, 'launch', 'start_single_piper.launch.py')),
         launch_arguments={'can_port': can_port,
                           'auto_enable': 'true',
-                          'gripper_val_mutiple': '2'}.items(),
+                          'gripper_val_mutiple': '2',
+                          'gripper_exist': 'false'}.items(),
     )
 
     # Step 2b: everything else (twin, MoveIt, controller, hand tracker)

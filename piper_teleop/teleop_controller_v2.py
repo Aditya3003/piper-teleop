@@ -25,7 +25,7 @@ HOME_POSE = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 PARK_POSE = [0.0, 0.6, -0.9, 0.0, 0.7, 0.0]
 
 # ===== Joint motion =====
-MAX_JOINT_SPEED = 0.5
+MAX_JOINT_SPEED = 0.4
 HOMING_SPEED = 0.3
 MAX_GRIPPER_SPEED = 0.03
 MAX_IK_JUMP = 0.5
@@ -34,7 +34,7 @@ RATE_HZ = 50
 IK_RATE_HZ = 10
 
 # ===== Cartesian control =====
-MAX_CART_SPEED = 0.15              # m/s
+MAX_CART_SPEED = 0.1              # m/s
 WORKSPACE_HALF = (0.15, 0.20, 0.30)
 Z_FLOOR = 0.18                    # m: lowest link6 height
 SOFT_MARGIN = 0.05
@@ -43,7 +43,7 @@ NO_HANDS_TIMEOUT = 8.0
 GRIPPER_OPEN_THRESHOLD = 0.02
 
 # ===== New in v2 =====
-MAX_BASE_SPEED = 0.4               # rad/s at full left-hand tilt (flip the sign if it turns the wrong way)
+MAX_BASE_SPEED = 0.2               # rad/s at full left-hand tilt (flip the sign if it turns the wrong way)
 HEADING_LIMIT = 2.4                # rad, inside joint1's +-2.618
 MAX_ROLL_SPEED = 1.0               # rad/s
 ROLL_LIMIT = 1.8                   # rad, inside joint6's +-2.094

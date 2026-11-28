@@ -1,0 +1,35 @@
+[1.941s] Invoking command in '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/build --no-deps symlink_data
+[2.409s] running develop
+[2.697s] running egg_info
+[2.697s] creating piper_teleop.egg-info
+[2.725s] writing piper_teleop.egg-info/PKG-INFO
+[2.725s] writing dependency_links to piper_teleop.egg-info/dependency_links.txt
+[2.726s] writing entry points to piper_teleop.egg-info/entry_points.txt
+[2.726s] writing requirements to piper_teleop.egg-info/requires.txt
+[2.726s] writing top-level names to piper_teleop.egg-info/top_level.txt
+[2.726s] writing manifest file 'piper_teleop.egg-info/SOURCES.txt'
+[2.785s] reading manifest file 'piper_teleop.egg-info/SOURCES.txt'
+[2.785s] writing manifest file 'piper_teleop.egg-info/SOURCES.txt'
+[2.816s] running build_ext
+[2.816s] Creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages/piper-teleop.egg-link (link to .)
+[2.816s] Installing go_zero script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.817s] Installing hand_tracker script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.817s] Installing hand_tracker_v2 script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.817s] Installing ik_follower script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.817s] Installing pose_sequencer script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.817s] Installing teleop_controller script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.817s] Installing teleop_controller_v2 script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+[2.818s] 
+[2.818s] Installed /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop
+[2.818s] running symlink_data
+[2.818s] creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index
+[2.818s] creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index/resource_index
+[2.819s] creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index/resource_index/packages
+[2.819s] symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/resource/piper_teleop -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index/resource_index/packages
+[2.819s] symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/package.xml -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop
+[2.819s] creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+[2.819s] symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/launch/robot.launch.py -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+[2.819s] symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/launch/teleop.launch.py -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+[2.820s] symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/launch/twin.launch.py -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+[2.820s] creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/config
+[2.877s] Invoked command in '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/build --no-deps symlink_data

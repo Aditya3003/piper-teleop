@@ -1,0 +1,96 @@
+[0.425s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install', '--packages-select', 'piper_teleop']
+[0.425s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=12, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['piper_teleop'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x73908a822840>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x73908a9d7c20>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x73908a9d7c20>>, mixin_verb=('build',))
+[0.550s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.550s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.551s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.551s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.551s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.551s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.551s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/kskaditya/piper_ws/src/piper_teleop'
+[0.551s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.551s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.551s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.551s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.551s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.552s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.552s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.552s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.552s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.611s] DEBUG:colcon.colcon_core.package_identification:Package '.' with type 'ros.ament_python' and name 'piper_teleop'
+[0.612s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.612s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.612s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.612s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.612s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.655s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.656s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.665s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 9 installed packages in /home/kskaditya/ros2_ws/install
+[0.669s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 475 installed packages in /opt/ros/jazzy
+[0.671s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.784s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'cmake_args' from command line to 'None'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'cmake_target' from command line to 'None'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'cmake_clean_cache' from command line to 'False'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'cmake_clean_first' from command line to 'False'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'cmake_force_configure' from command line to 'False'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'ament_cmake_args' from command line to 'None'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'catkin_cmake_args' from command line to 'None'
+[0.785s] Level 5:colcon.colcon_core.verb:set package 'piper_teleop' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.785s] DEBUG:colcon.colcon_core.verb:Building package 'piper_teleop' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop', 'merge_install': False, 'path': '/home/kskaditya/piper_ws/src/piper_teleop', 'symlink_install': True, 'test_result_base': None}
+[0.786s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.788s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.789s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/kskaditya/piper_ws/src/piper_teleop' with build type 'ament_python'
+[0.789s] Level 1:colcon.colcon_core.shell:create_environment_hook('piper_teleop', 'ament_prefix_path')
+[0.803s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.804s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/hook/ament_prefix_path.ps1'
+[0.806s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/hook/ament_prefix_path.dsv'
+[0.807s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/hook/ament_prefix_path.sh'
+[0.809s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.809s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.223s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/kskaditya/piper_ws/src/piper_teleop'
+[1.224s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.224s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.235s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: bdist, update_catalog, bdist_wheel, build_scripts, sdist, build_py, saveopts, install, build_clib, install_egg_info, check, install_lib, compile_catalog, install_headers, rotate, build, test, editable_wheel, extract_messages, register, symlink_data, dist_info, alias, install_scripts, easy_install, bdist_rpm, build_ext, init_catalog, bdist_dumb, bdist_egg, upload_docs, develop, upload, setopt, clean, egg_info, install_data
+[2.728s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --upgrade, --find-links, --egg-path, --no-user-cfg, --install-layout, --record, --always-copy, --script-dir, --multi-version, --exclude-scripts, --allow-hosts, --editable, --optimize, --force-installation-into-system-dir, --quiet, --version, --uninstall, --always-unzip, --site-dirs, --no-deps, --no-find-links, --help, --local-snapshots-ok, --verbose, --install-dir, --dry-run, --build-directory, --zip-ok, --user, --prefix, --index-url
+[2.731s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/build --no-deps symlink_data
+[3.666s] Level 1:colcon.colcon_core.shell:create_environment_hook('piper_teleop', 'pythonpath_develop')
+[3.666s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/share/piper_teleop/hook/pythonpath_develop.ps1'
+[3.667s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/build --no-deps symlink_data
+[3.668s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/share/piper_teleop/hook/pythonpath_develop.dsv'
+[3.668s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/share/piper_teleop/hook/pythonpath_develop.sh'
+[3.676s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop' for CMake module files
+[3.676s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop' for CMake config files
+[3.677s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib'
+[3.677s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/bin'
+[3.677s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/pkgconfig/piper_teleop.pc'
+[3.677s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages'
+[3.677s] Level 1:colcon.colcon_core.shell:create_environment_hook('piper_teleop', 'pythonpath')
+[3.678s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/hook/pythonpath.ps1'
+[3.678s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/hook/pythonpath.dsv'
+[3.678s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/hook/pythonpath.sh'
+[3.679s] Level 1:colcon.colcon_core.environment:checking '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/bin'
+[3.679s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(piper_teleop)
+[3.679s] INFO:colcon.colcon_core.shell:Creating package script '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/package.ps1'
+[3.681s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/package.dsv'
+[3.681s] INFO:colcon.colcon_core.shell:Creating package script '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/package.sh'
+[3.682s] INFO:colcon.colcon_core.shell:Creating package script '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/package.bash'
+[3.683s] INFO:colcon.colcon_core.shell:Creating package script '/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/package.zsh'
+[3.684s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/colcon-core/packages/piper_teleop)
+[3.684s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[3.684s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[3.684s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[3.684s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[3.695s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[3.695s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[3.696s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[3.728s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[3.728s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/kskaditya/piper_ws/src/piper_teleop/install/local_setup.ps1'
+[3.730s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/kskaditya/piper_ws/src/piper_teleop/install/_local_setup_util_ps1.py'
+[3.731s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/kskaditya/piper_ws/src/piper_teleop/install/setup.ps1'
+[3.732s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/kskaditya/piper_ws/src/piper_teleop/install/local_setup.sh'
+[3.733s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/kskaditya/piper_ws/src/piper_teleop/install/_local_setup_util_sh.py'
+[3.734s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/kskaditya/piper_ws/src/piper_teleop/install/setup.sh'
+[3.735s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/kskaditya/piper_ws/src/piper_teleop/install/local_setup.bash'
+[3.736s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/kskaditya/piper_ws/src/piper_teleop/install/setup.bash'
+[3.737s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/kskaditya/piper_ws/src/piper_teleop/install/local_setup.zsh'
+[3.738s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/kskaditya/piper_ws/src/piper_teleop/install/setup.zsh'

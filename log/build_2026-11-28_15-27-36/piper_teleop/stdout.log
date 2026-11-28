@@ -1,0 +1,33 @@
+running develop
+running egg_info
+creating piper_teleop.egg-info
+writing piper_teleop.egg-info/PKG-INFO
+writing dependency_links to piper_teleop.egg-info/dependency_links.txt
+writing entry points to piper_teleop.egg-info/entry_points.txt
+writing requirements to piper_teleop.egg-info/requires.txt
+writing top-level names to piper_teleop.egg-info/top_level.txt
+writing manifest file 'piper_teleop.egg-info/SOURCES.txt'
+reading manifest file 'piper_teleop.egg-info/SOURCES.txt'
+writing manifest file 'piper_teleop.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/python3.12/site-packages/piper-teleop.egg-link (link to .)
+Installing go_zero script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+Installing hand_tracker script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+Installing hand_tracker_v2 script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+Installing ik_follower script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+Installing pose_sequencer script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+Installing teleop_controller script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+Installing teleop_controller_v2 script to /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/lib/piper_teleop
+
+Installed /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop
+running symlink_data
+creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index
+creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index/resource_index
+creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index/resource_index/packages
+symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/resource/piper_teleop -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/ament_index/resource_index/packages
+symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/package.xml -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop
+creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/launch/robot.launch.py -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/launch/teleop.launch.py -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+symbolically linking /home/kskaditya/piper_ws/src/piper_teleop/build/piper_teleop/launch/twin.launch.py -> /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/launch
+creating /home/kskaditya/piper_ws/src/piper_teleop/install/piper_teleop/share/piper_teleop/config
