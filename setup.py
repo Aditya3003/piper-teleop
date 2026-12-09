@@ -17,10 +17,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='kskaditya',
-    maintainer_email='kskaditya3@gmail.com',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    maintainer='Sai Krishna Aditya Kambhampati',
+    maintainer_email='sai.krishna.aditya.kambhampati@robotum.info',
+    description='Gesture teleoperation of the AgileX PiPER arm with MediaPipe and MoveIt 2',
+    license='MIT',
     extras_require={
         'test': [
             'pytest',

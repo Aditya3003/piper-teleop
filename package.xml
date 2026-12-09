@@ -3,9 +3,9 @@
 <package format="3">
   <name>piper_teleop</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="kskaditya3@gmail.com">kskaditya</maintainer>
-  <license>TODO: License declaration</license>
+  <description>Gesture teleoperation of the AgileX PiPER arm with MediaPipe and MoveIt 2</description>
+  <maintainer email="sai.krishna.aditya.kambhampati@robotum.info">Sai Krishna Aditya Kambhampati</maintainer>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>
